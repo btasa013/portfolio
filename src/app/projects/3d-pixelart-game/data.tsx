@@ -8,11 +8,9 @@ export const TEAM = [
 ];
 
 export const DESCRIPTION = `
-  ${TITLE} is a 3D game with a focus on exploration and an atmospheric environment.
-  The project uses a novel pixel art style using shaders and sub-pixel rendering.
+  ${TITLE} is a 3D game with a focus on exploration and an atmospheric environment. The project uses a novel pixel art style using shaders and sub-pixel rendering.
 
-  I have mostly developed 2D games so with this project, I wanted to expand my experience
-  in creating other kind of games as well as improve my 3D modelling skills.
+  I have mostly developed 2D games so with this project, I wanted to expand my experience in creating other kind of games as well as improve my 3D modelling skills.
 `;
 
 export const ASSETS_PATH = getPath(`assets/${SLUG}/`);
