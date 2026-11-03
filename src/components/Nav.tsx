@@ -147,14 +147,15 @@ interface SmallNavButtonProps {
   title: string;
   icon?: StaticImageData;
   href: string;
+  loading?: "eager" | "lazy";
 }
 
-export function SmallNavButton({ title, icon, href }: SmallNavButtonProps) {
+export function SmallNavButton({ title, icon, href, loading }: SmallNavButtonProps) {
   return (
     <div className="flex items-center h-[50px]">
       <a href={getPath(href)} className="p-2 rounded-4xl duration-200 font-bold hover:cursor-pointer hover:shadow-black hover:shadow-xs hover:brightness-125">
         <div className="flex gap-2 h-full opacity-100 items-center text-justify">
-          {icon ? <Image alt="" src={icon ?? BackIcon} className="w-[14px] aspect-square"/> : null}
+          {icon ? <Image alt="" src={icon ?? BackIcon} className="w-[14px] aspect-square" loading={loading}/> : null}
           <p className="font-mplus uppercase text-xs text-nowrap">{title}</p>
         </div>
       </a>

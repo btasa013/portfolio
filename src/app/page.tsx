@@ -133,7 +133,7 @@ export default function Home() {
             </p>
             <br/>
             <p>
-              I&apos;m third year a student of Game Technology at <abbr
+              I&apos;m currently studying Game Technology at <abbr
                 className="underline-offset-2"
                 title="South-Eastern Finland University of Applied Sciences">
                   XAMK
@@ -202,7 +202,7 @@ export default function Home() {
                       <div className="relative right-[1px]">Unreal Engine</div>
                     </div>
                     <div className="text-xs ml-10">
-                      2 years
+                      3 years
                     </div>
                   </div>
                 </div>
@@ -236,18 +236,6 @@ export default function Home() {
         <Section id="Projects" ref={projectsRef} title="Projects">
           <div className="gap-8 my-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             <ProjectPanel
-              title="Ground Level"
-              slug="ground-level"
-              timeframe={{
-                started: new Date(2026, 4-1, 13),
-                ended: undefined
-              }}
-              onMobile={onMobile}
-              image={GroundLevelPreview}
-              icon={UnityIcon}
-              description="2D shooter with destructible terrain & procedural levels"
-            />
-            <ProjectPanel
               title="3D Pixel Art Game"
               slug="3d-pixelart-game"
               timeframe={{
@@ -271,6 +259,18 @@ export default function Home() {
               image={FledgePreview}
               icon={UnityIcon}
               clip={"assets/fledge/Preview2.mp4"}
+            />
+            <ProjectPanel
+              title="Ground Level"
+              slug="ground-level"
+              timeframe={{
+                started: new Date(2026, 4-1, 13),
+                ended: new Date(2026, 10-1, 6)
+              }}
+              onMobile={onMobile}
+              image={GroundLevelPreview}
+              icon={UnityIcon}
+              description="2D shooter with destructible terrain & procedural levels"
             />
             <ProjectPanel
               title="The Basin"

@@ -1,13 +1,14 @@
 "use client";
 
 import Page from '@/components/Page';
+import { getPath } from '@/scripts/path';
 import { useEffect } from 'react';
 
 export default function Redirect() {
 
     useEffect(() => {
         setTimeout(() => {
-            window.location.href = window.location.href + "/../fledge";
+            window.location.pathname = getPath("projects/fledge");
         }, 2000);
     });
 

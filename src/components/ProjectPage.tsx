@@ -73,7 +73,7 @@ export default function Project(props: ProjectPageProps) {
   navItems.reverse();
 
   const backButton = <div className="hidden md:block *:justify-center">
-    <SmallNavButton title="Back" icon={BackIcon} href={isMainPage ? '../#Projects' : `projects/${slug}#Reports`} />
+    <SmallNavButton title="Back" icon={BackIcon} href={isMainPage ? '../#Projects' : `projects/${slug}#Reports`} loading="eager" />
   </div>;
 
   const quickLinks = <div key="back" className={`flex justify-center py-2 divide-x-1 divide-neutral-800 *:w-1/2 *:justify-center ${isMainPage ? "hidden md:flex" : ""}`}>
@@ -117,14 +117,7 @@ export default function Project(props: ProjectPageProps) {
           >
             {
               Array.isArray(s.content)
-                ? s.content.map(s =>
-                  <DetailBlock
-                    key={s.title}
-                    title={s.title}
-                  >
-                    {s.content}
-                  </DetailBlock>
-                )
+                ? s.content.map(c => <DetailBlock key={c.title} title={c.title}>{c.content}</DetailBlock>)
                 : s.content
             }
           </Section>
