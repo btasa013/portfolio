@@ -5,10 +5,10 @@ import { useEffect, useRef, useState } from "react";
 interface ProjectPanelProps {
   title: string;
   slug: string;
-  description: string;
-  timeframe: { started: Date, ended?: Date };
+  description: string | React.ReactNode;
+  timeframe?: { started: Date, ended?: Date };
   onMobile: boolean;
-  image: StaticImageData;
+  image?: StaticImageData;
   icon?: StaticImageData;
   clip?: string;
   additionalBannerStyles?: string;
@@ -27,6 +27,7 @@ export default function ProjectPanel({
 }: ProjectPanelProps) {
 
   const [isHovering, setIsHovering] = useState(false);
+
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -64,20 +65,19 @@ export default function ProjectPanel({
       <ProjectIcon icon={icon}/>
       <div className="h-full flex flex-col bg-bg-secondary rounded-2xl border-1 border-neutral-800 overflow-hidden">
           <div className="bg-neutral-950 rounded-[15px_15px_0_0] overflow-hidden">
-            <ProjectPanelPreview
+            {image ? <ProjectPanelPreview
               hovering={isHovering}
               image={image}
               clip={clip}
               className={additionalBannerStyles}
-            />
+            /> : <div></div>}
           </div>
           <div className={`
-            z-2 flex flex-col relative bg-bg-secondary duration-750 h-30 ease-in-out
-            ${isHovering ? "-translate-y-[100%] rounded-none" : "rounded-[0_0_15px_15px]"}
-            motion-reduce:-translate-y-[100%]
-            motion-reduce:rounded-none
+            z-2 flex flex-col relative h-fit min-h-30 bg-bg-secondary duration-750 ease-in-out
+            ${(isHovering && image) ? "-translate-y-[100%] rounded-none" : "rounded-[0_0_15px_15px]"}
+            motion-reduce:-translate-y-[100%] motion-reduce:rounded-none
           `}>
-            <div className="px-5 py-5 flex items-center justify-center">
+            <div className="p-5 flex items-center justify-center">
               <hr className={`
                 flex-grow border-neutral-300 origin-left transition-all duration-500
                 ${isHovering ? "scale-x-100" : "scale-x-0"}
@@ -94,28 +94,30 @@ export default function ProjectPanel({
                 motion-reduce:scale-x-100
               `}></hr>
             </div>
-            <div className="px-4 font-light text-xs">
-              <div className="duration-500 will-change-transform text-center">{description}</div>
-            </div>
-            <div className="absolute bottom-0 top-25">
-              <div className="mx-4 my-2">
-                <div className="flex font-light py-4 gap-8">
-                  <div className="flex flex-col">
-                    <div className="text-xs relative top-1">Started</div>
-                    <div>{timeframe.started.toLocaleDateString()}</div>
+            <div className="px-4 pb-4">
+              <div className="font-light text-xs">
+                <div className="duration-500 will-change-transform text-center">{description}</div>
+              </div>
+              <div className="absolute bottom-0 top-[100%]">
+                <div>
+                  {timeframe ? <div className="flex font-light py-4 gap-8">
+                    <div className="flex flex-col">
+                      <div className="text-xs relative top-1">Started</div>
+                      <div>{timeframe.started.toLocaleDateString()}</div>
+                    </div>
+                    <div className="flex flex-col">
+                      <div className="text-xs relative top-1">{timeframe.ended ? "Ended" : "Status"}</div>
+                      <div>{timeframe.ended?.toLocaleDateString() ?? "Ongoing"}</div>
+                    </div>
+                  </div>:<div></div>}
+                  <div>
+                    <a
+                      href={getPath(`projects/${slug}`)}
+                      className="px-3 py-1 rounded-xl bg-highlight-primary hover:brightness-125 text-sm font-bold font-mplus uppercase"
+                    >
+                      Go to project
+                    </a>
                   </div>
-                  <div className="flex flex-col">
-                    <div className="text-xs relative top-1">{timeframe.ended ? "Ended" : "Status"}</div>
-                    <div>{timeframe.ended?.toLocaleDateString() ?? "Ongoing"}</div>
-                  </div>
-                </div>
-                <div className="my-2">
-                  <a
-                    href={getPath(`projects/${slug}`)}
-                    className="px-3 py-1 rounded-xl bg-highlight-primary hover:brightness-125 text-sm font-bold font-mplus uppercase"
-                  >
-                    Go to project
-                  </a>
                 </div>
               </div>
             </div>
@@ -132,7 +134,7 @@ function ProjectIcon({ icon }: { icon?: StaticImageData }) {
 
   return (
     <div className="
-      z-2 absolute right-0 border-1 border-neutral-800 bg-bg-secondary rounded-full
+      z-3 absolute right-0 border-1 border-neutral-800 bg-bg-secondary rounded-full
       aspect-square w-10 m-[-12px]
       duration-500 opacity-0 group-hover:opacity-100
     ">

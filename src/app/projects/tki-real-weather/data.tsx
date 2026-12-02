@@ -15,7 +15,7 @@ export const DESCRIPTION = `${TITLE} is an plugin developed with the goal of int
   weather conditions to the virtual world.
 
   The project has been developed for Kantasatama goes SMART, an initiative by XAMK in collaboration \
-  with Merikeskus Vellamo, Satama Areena & the city of Kotka. The initiative fosters innovation and \
+  with Merikeskus Vellamo, Satama Areena and the city of Kotka. The initiative fosters innovation and \
   digitalization with the goal of developing and supporting the event ecosystem of the Kantasatama area.
 `;
 
